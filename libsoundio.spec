@@ -5,10 +5,10 @@
 Summary:	C library for cross-platform real-time audio input and output
 Name:	libsoundio
 Version:	2.0.1
-Release:	1
+Release:	2
 License:	MIT
 Group:	Sound
-Url:		https://libsound.io/
+Url:		http://libsound.io/
 # Fork more active: https://github.com/Kiterai/libsoundio
 Source0:	https://github.com/andrewrk/libsoundio/archive/%{version}/%{name}-%{version}-7.tar.gz
 BuildRequires:	cmake
