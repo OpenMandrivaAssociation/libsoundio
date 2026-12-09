@@ -1,0 +1,59 @@
+diff -rupN libsoundio-2.0.1-7.old/src/channel_layout.c libsoundio-2.0.1-7/src/channel_layout.c
+--- libsoundio-2.0.1-7.old/src/channel_layout.c	2024-04-11 07:08:26.000000000 +0200
++++ libsoundio-2.0.1-7/src/channel_layout.c	2026-12-09 18:06:15.534007495 +0100
+@@ -456,7 +456,7 @@ enum SoundIoChannelId soundio_parse_chan
+             const char *alias = channel_names[id][i];
+             if (!alias)
+                 break;
+-            int alias_len = strlen(alias);
++            int alias_len = (int)strlen(alias);
+             if (soundio_streql(alias, alias_len, str, str_len))
+                 return (enum SoundIoChannelId)id;
+         }
+diff -rupN libsoundio-2.0.1-7.old/src/dummy.c libsoundio-2.0.1-7/src/dummy.c
+--- libsoundio-2.0.1-7.old/src/dummy.c	2024-04-11 07:08:26.000000000 +0200
++++ libsoundio-2.0.1-7/src/dummy.c	2026-12-09 18:07:37.751557344 +0100
+@@ -57,7 +57,7 @@ static void playback_thread_run(void *ar
+ 
+         double total_time = soundio_os_get_time() - start_time;
+         long total_frames = total_time * outstream->sample_rate;
+-        int frames_to_kill = total_frames - frames_consumed;
++        int frames_to_kill = (int)(total_frames - frames_consumed);
+         int read_count = soundio_int_min(frames_to_kill, fill_frames);
+         int byte_count = read_count * outstream->bytes_per_frame;
+         soundio_ring_buffer_advance_read_ptr(&osd->ring_buffer, byte_count);
+@@ -104,8 +104,8 @@ static void capture_thread_run(void *arg
+         int free_frames = free_bytes / instream->bytes_per_frame;
+ 
+         double total_time = soundio_os_get_time() - start_time;
+-        long total_frames = total_time * instream->sample_rate;
+-        int frames_to_kill = total_frames - frames_consumed;
++        long total_frames = (long)(total_time * instream->sample_rate);
++        int frames_to_kill = (int)(total_frames - frames_consumed);
+         int write_count = soundio_int_min(frames_to_kill, free_frames);
+         int byte_count = write_count * instream->bytes_per_frame;
+         soundio_ring_buffer_advance_write_ptr(&isd->ring_buffer, byte_count);
+diff -rupN libsoundio-2.0.1-7.old/src/os.c libsoundio-2.0.1-7/src/os.c
+--- libsoundio-2.0.1-7.old/src/os.c	2024-04-11 07:08:26.000000000 +0200
++++ libsoundio-2.0.1-7/src/os.c	2026-12-09 18:08:22.488390764 +0100
+@@ -565,7 +565,7 @@ static int internal_init(void) {
+     GetSystemInfo(&win32_system_info);
+     page_size = win32_system_info.dwAllocationGranularity;
+ #else
+-    page_size = sysconf(_SC_PAGESIZE);
++    page_size = (int)sysconf(_SC_PAGESIZE);
+ #if defined(__MACH__)
+     host_get_clock_service(mach_host_self(), SYSTEM_CLOCK, &cclock);
+ #endif
+diff -rupN libsoundio-2.0.1-7.old/src/ring_buffer.c libsoundio-2.0.1-7/src/ring_buffer.c
+--- libsoundio-2.0.1-7.old/src/ring_buffer.c	2024-04-11 07:08:26.000000000 +0200
++++ libsoundio-2.0.1-7/src/ring_buffer.c	2026-12-09 18:08:47.920973543 +0100
+@@ -88,7 +88,7 @@ int soundio_ring_buffer_init(struct Soun
+         return err;
+     SOUNDIO_ATOMIC_STORE(rb->write_offset, 0);
+     SOUNDIO_ATOMIC_STORE(rb->read_offset, 0);
+-    rb->capacity = rb->mem.capacity;
++    rb->capacity = (int)rb->mem.capacity;
+ 
+     return 0;
+ }

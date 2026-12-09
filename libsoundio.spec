@@ -5,14 +5,17 @@
 Summary:	C library for cross-platform real-time audio input and output
 Name:	libsoundio
 Version:	2.0.1
-Release:	2
+Release:	3
 License:	MIT
 Group:	Sound
 Url:		http://libsound.io/
 # Fork more active: https://github.com/Kiterai/libsoundio
 Source0:	https://github.com/andrewrk/libsoundio/archive/%{version}/%{name}-%{version}-7.tar.gz
+Patch0:	libsoundio-2.0.1-fix-narrowing-conversion-warnings.patch
+Patch1:	libsoundio-2.0.7-fix-cmake-minimum-version.patch
 BuildRequires:	cmake
 BuildRequires:	doxygen
+BuildRequires:	make
 BuildRequires:	pkgconfig(alsa)
 BuildRequires:	pkgconfig(jack)
 BuildRequires:	pkgconfig(libpulse)
@@ -24,7 +27,7 @@ for real-time software such as digital audio workstations as well as consumer
 software such as music players. This library is an abstraction; however in the
 delicate balance between performance and power, and API convenience, the scale
 is tipped closer to the former. Features that only exist in some sound
-backends are exposed.
+back-ends are exposed.
 
 %files
 %doc CHANGELOG.md LICENSE README.md
@@ -78,7 +81,7 @@ that use %{name}.
 
 %make_build
 
-# Since this is a library, build dev docs
+# Since this is a library, build the dev docs
 %make doc
 
 
